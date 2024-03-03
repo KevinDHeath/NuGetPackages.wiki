@@ -1,4 +1,7 @@
-## Working with changes
+The software development lifecycle (SDLC) is the cost-effective and time-efficient process that development teams
+use to design and build high-quality software.
+
+## Implement and Maintain
 
 1. Create an issue and assign it to a contributor.
 2. Create a local working branch _(based on main)_ to handle the issue _(give it a meaningful name for the issue)._
