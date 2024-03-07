@@ -11,7 +11,7 @@ These are the tasks that need to be performed before publishing a new release.
 
 <details><summary>CSS Customizations</summary>
 
-### css folder
+**css folder**
 
 1. Style sheet: **presentationStyle.css**
 ~~~css
@@ -26,7 +26,7 @@ These are the tasks that need to be performed before publishing a new release.
 
 <details><summary>HTML Customizations</summary>
 
-### html\shfb folder (WPF packages)
+**html\shfb folder** _(WPF packages)_
 1. Start page: **9488fab8-02de-4046-a582-c44f4c2a945f.htm**
 ~~~html
 <h1>Introduction</h1>
@@ -50,7 +50,7 @@ These are the tasks that need to be performed before publishing a new release.
    <td class="thin is-info"> (for sub-headings)
 ~~~
 
-### html\nuget folder (Helper packages)
+**html\nuget folder** _(Helper packages)_
 1. Start page: **R_Project_NuGetPackages.htm**
 ~~~html
 <h1>Introduction</h1>
@@ -84,7 +84,7 @@ reportgenerator -reports:TestResults\helper\*\coverage.cobertura.xml -title:Help
 
   <details><summary>HTML Customizations</summary>
 
-## html folder
+**html folder**
 1. Index page: **index.html**
 
 - Remove the Sponsor and Star buttons
