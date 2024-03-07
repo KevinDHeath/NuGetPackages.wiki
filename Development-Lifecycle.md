@@ -1,3 +1,6 @@
+The software development lifecycle (SDLC) is the cost-effective and time-efficient process that development teams
+use to design and build high-quality software.
+
 ## Implement and Maintain
 
 1. Create an issue and assign it to a contributor.\
