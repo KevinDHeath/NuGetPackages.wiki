@@ -1,14 +1,15 @@
-These are the tasks that need to be performed before pushing new releases to My GitHub Pages.
+The documentation is available on My GitHub Pages.
 
+These are the tasks that need to be performed before publishing a new release.
 
 <details><summary>Generate help documentation</summary>
 
 1. Build the `NuGetPackages` Sandcastle projects from the `docs` folder.
-2. Run the `ArtifactsCopy.ps1` script to overlay the modified files.
+2. Run the `ArtifactsCopy.ps1` script in the `KevinDHeath.github.io` repository to overlay the customized files.
 3. Test results locally.
 4. Run the `PrepareHelp.ps1` script for `nuget` or `shfb` to copy the files ready for deployment.
 
-<details><summary>CSS Modifications</summary>
+<details><summary>CSS Customizations</summary>
 
 ### css folder
 
@@ -23,7 +24,7 @@ These are the tasks that need to be performed before pushing new releases to My 
 
 </details>
 
-<details><summary>HTML Modifications</summary>
+<details><summary>HTML Customizations</summary>
 
 ### html\shfb folder (WPF packages)
 1. Start page: **9488fab8-02de-4046-a582-c44f4c2a945f.htm**
@@ -66,7 +67,7 @@ These are the tasks that need to be performed before pushing new releases to My 
 </details>
 
 </details>
-
+&nbsp;
 <details><summary>Generate code coverage reports</summary>
 
 1. Run the following `powershell` commands from the test>Unit directory to generate
@@ -81,7 +82,7 @@ reportgenerator -reports:TestResults\helper\*\coverage.cobertura.xml -title:Help
 3. Modify the `index.html` files to remove the unwanted elements _(see next section)_.
 4. Update the `README.md` files for the projects with the contents from `TestResults\[core|helper]\reports\MarkdownSummaryGithub\SummaryGithub.md`
 
-  <details><summary>HTML Modifications</summary>
+  <details><summary>HTML Customizations</summary>
 
 ## html folder
 1. Index page: **index.html**
