@@ -1,4 +1,4 @@
-The documentation is available on My GitHub Pages.
+The documentation is deployed to [My GitHub Pages](https://kevindheath.github.io/)
 
 These are the tasks that need to be performed before publishing a new release.
 
@@ -67,7 +67,7 @@ These are the tasks that need to be performed before publishing a new release.
 </details>
 
 </details>
-&nbsp;
+
 <details><summary>Generate code coverage reports</summary>
 
 1. Run the following `powershell` commands from the test>Unit directory to generate
