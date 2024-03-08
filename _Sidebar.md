@@ -1,3 +1,3 @@
 [Development Lifecycle](Development-Lifecycle)\
-[Documentation](Documentation)\
-[NuGet Packages](NuGet-Packages)
+[NuGet Packages](NuGet-Packages)\
+[Documentation](Documentation)
