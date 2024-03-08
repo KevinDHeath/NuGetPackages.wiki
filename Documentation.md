@@ -1,13 +1,20 @@
-The documentation is deployed to [My GitHub Pages](https://kevindheath.github.io/)
+The [KevinDHeath.github.io](https://github.com/KevinDHeath/KevinDHeath.github.io) repository is used to deploy
+the documentation to [My GitHub Pages](https://kevindheath.github.io/).
 
 These are the tasks that need to be performed before publishing a new release.
 
 <details><summary>Generate help documentation</summary>
 
-1. Build the `NuGetPackages` Sandcastle projects from the `docs` folder.
-2. Run the `ArtifactsCopy.ps1` script in the `KevinDHeath.github.io` repository to overlay the customized files.
-3. Test results locally.
-4. Run the `PrepareHelp.ps1` script for `nuget` or `shfb` to copy the files ready for deployment.
+>:warning: This uses Sandcastle Help File Builder (SHFB) to generate the packages help.\
+See [Installation Instructions](https://ewsoftware.github.io/SHFB/html/8c0c97d0-c968-4c15-9fe9-e8f3a443c50a.htm) for details
+ on how to install it and [Local SHFB Web Site](https://github.com/KevinDHeath/HomeBase/tree/main/docs/Common/Theme#local-shfb-web-site)
+ on how to setup a local website to preview the help before deployment.
+
+1. Build both *.shfbproj projects in the `NuGetPackages` repository `docs` folder.
+2. Run the `ArtifactsCopy.ps1` script in the `KevinDHeath.github.io` repository `mods` folder to overlay the customized files.
+3. Check the help locally before deploying to GitHub Pages.
+4. Run the `PrepareHelp.ps1` script in the `KevinDHeath.github.io` repository `mods` folder for `nuget` and\or `shfb` to copy
+   the previewed help ready for deployment.
 
 <details><summary>CSS Customizations</summary>
 
@@ -70,17 +77,13 @@ These are the tasks that need to be performed before publishing a new release.
 
 <details><summary>Generate code coverage reports</summary>
 
-1. Run the following `powershell` commands from the test>Unit directory to generate
-the coverage reports with history.\
-_(__Important:__ This will create a new *CoverageHistory.xml file)_
-```shell
-.\RunTests.ps1
-reportgenerator -reports:TestResults\core\*\coverage.cobertura.xml -title:Core.Tests -historydir:Core.Tests\Testdata\history -targetdir:TestResults\core\reports\html
-reportgenerator -reports:TestResults\helper\*\coverage.cobertura.xml -title:Helper.Tests -historydir:Helper.Tests\Testdata\history -targetdir:TestResults\helper\reports\html
-```
-2. Run the `PrepareReports.ps1` script to copy the files ready for deployment.
-3. Modify the `index.html` files to remove the unwanted elements _(see next section)_.
-4. Update the `README.md` files for the projects with the contents from `TestResults\[core|helper]\reports\MarkdownSummaryGithub\SummaryGithub.md`
+1. Submit the `Run Tests` workflow in the `NuGetPackages` repository and download the `UnitTest-Artifacts.zip` artifact.
+2. Copy the `TestResults` folder from the zip file to the `NuGetPackages` repository `test\Unit` folder.
+3. Run the `PrepareReports.ps1` script in the `KevinDHeath.github.io` repository `mods` folder to copy the files ready
+   for deployment.
+4. Modify the `index.html` files to remove the unwanted elements _(see HTML Customizations)_.
+5. Update the `README.md` files in the `NuGetPackages` repository `test>Unit` sub-folders with the contents from
+   `TestResults\[core|helper]\reports\MarkdownSummaryGithub\SummaryGithub.md`
 
   <details><summary>HTML Customizations</summary>
 
