@@ -1,8 +1,8 @@
-Learn about the [development lifecycle](Development-Lifecycle)
-
 Learn about my [NuGet packages](NuGet-Packages)
 
-Learn about building the [documentation](Documentation)
+Learn about the [development lifecycle](Development-Lifecycle)
+
+Learn about the [documentation deployment](Documentation)
 
 ### GitHub Actions
 > _February 7, 2024_ - Updated actions for Node.js 20\
