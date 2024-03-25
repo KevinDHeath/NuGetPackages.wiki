@@ -38,7 +38,7 @@ Dependencies:\
 - [ReportGenerator Usage](https://reportgenerator.io/usage)
 
 To install or update the ReportGenerator package as a global .NET tool use  the following `powershell` commands:
-```shell
+```powershell
 dotnet tool list --global
 dotnet tool install --global dotnet-reportgenerator-globaltool
 
@@ -49,7 +49,7 @@ reportgenerator -help
 > Run the following commands from the Unit Test project directory.
 
 To run the tests with no build and generate a HTML coverage report:
-```shell
+```powershell
 dotnet test --collect:"XPlat Code Coverage" --no-build
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html
 ```
@@ -58,13 +58,13 @@ See [Report Generator Code Coverage - Build process](https://github.com/KevinDHe
 \
 To generate a coverage report with increased crap score threshold:\
 _(v5.2.1: the default is 15)_
-```shell
+```powershell
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html --riskHotspotsAnalysisThresholds:metricThresholdForCrapScore=26
 ```
 \
 To generate a coverage report with increased cyclomatic complexity threshold:\
 _(v5.2.0: the default is 30)_
-```shell
+```powershell
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html --riskHotspotsAnalysisThresholds:metricThresholdForCyclomaticComplexity=36
 ```
 
