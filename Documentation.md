@@ -1,7 +1,9 @@
 The [KevinDHeath.github.io](https://github.com/KevinDHeath/KevinDHeath.github.io) repository is used to deploy
-the documentation to [My GitHub Pages](https://kevindheath.github.io/).
+the documentation to GitHub Pages.
 
 These are the tasks that need to be performed before publishing a new release.
+
+---
 
 <details><summary>Generate help documentation</summary>
 
@@ -76,14 +78,16 @@ See [Installation Instructions](https://ewsoftware.github.io/SHFB/html/8c0c97d0-
 
 </details>
 
+---
+
 <details><summary>Generate code coverage reports</summary>
 
-1. Submit the `Run Tests` workflow in the `NuGetPackages` repository and download the `UnitTest-Artifacts.zip` artifact.
-2. Copy the `TestResults` folder from the zip file to the `NuGetPackages` repository `test\Unit` folder.
+1. Submit the `Run Tests` workflow in the `NuGetPackages` repository and download the `NuGetPackages-UnitTests` artifact.
+2. Copy the `TestResults` folder from the zip file to the `NuGetPackages` repository `tests\Unit` folder.
 3. Run the `PrepareReports.ps1` script in the `KevinDHeath.github.io` repository `mods` folder to copy the files ready
    for deployment.
 4. Modify the `index.html` files to remove the unwanted elements _(see HTML Customizations)_.
-5. Update the `README.md` files in the `NuGetPackages` repository `test>Unit` sub-folders with the contents from\
+5. Update the `README.md` files in the `NuGetPackages` repository `tests>Unit` sub-folders with the contents from\
    `TestResults\[core|helper]\reports\MarkdownSummaryGithub\SummaryGithub.md`
 
   <details><summary>HTML Customizations</summary>
@@ -116,3 +120,5 @@ See [Installation Instructions](https://ewsoftware.github.io/SHFB/html/8c0c97d0-
   </details>
 
 </details>
+
+---
