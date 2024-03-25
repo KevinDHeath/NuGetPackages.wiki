@@ -1,0 +1,1 @@
+[Kevin D. Heath](https://kevindheath.github.io/) &nbsp;&nbsp; [License](https://github.com/KevinDHeath/NuGetPackages/blob/main/LICENSE)
