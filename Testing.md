@@ -24,10 +24,10 @@ Code coverage is a measurement of the amount of code that is run by unit tests -
 
 > _The code coverage feature in Visual Studio is only available with the Enterprise edition._
 
-The [ReportGenerator](https://www.nuget.org/packages/ReportGenerator) tool is used to generate the code coverage.
-- [Code coverage report generator](https://reportgenerator.io/getstarted)
-- [ReportGenerator Settings](https://github.com/danielpalme/ReportGenerator/wiki/Settings)
-- [ReportGenerator Usage](https://reportgenerator.io/usage)
+The [ReportGenerator](https://www.nuget.org/packages/dotnet-reportgenerator-globaltool) tool is used to generate the reports.\
+[Code coverage report generator](https://reportgenerator.io/getstarted)\
+[ReportGenerator Settings](https://github.com/danielpalme/ReportGenerator/wiki/Settings)\
+[ReportGenerator Usage](https://reportgenerator.io/usage)
 
 To install or update the ReportGenerator package as a global .NET tool use  the following `powershell` commands:
 ```powershell
@@ -40,20 +40,17 @@ reportgenerator -help
 ```
 > Run the following commands from the Unit Test project directory.
 
-To run the tests with no build and generate a HTML coverage report:
+- To run the tests with no build and generate a HTML coverage report:
 ```powershell
 dotnet test --collect:"XPlat Code Coverage" --no-build
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html
 ```
-See [Report Generator Code Coverage - Build process](https://github.com/KevinDHeath/KevinDHeath.github.io/blob/main/README.md) for instructions on generating the coverage reports with **history**.\
-
-To generate a coverage report with increased crap score threshold:\
+- To generate a coverage report with an increased crap score threshold:\
 _(v5.2.1: the default is 15)_
 ```powershell
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html --riskHotspotsAnalysisThresholds:metricThresholdForCrapScore=26
 ```
-
-To generate a coverage report with increased cyclomatic complexity threshold:\
+- To generate a coverage report with an increased cyclomatic complexity threshold:\
 _(v5.2.0: the default is 30)_
 ```powershell
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html --riskHotspotsAnalysisThresholds:metricThresholdForCyclomaticComplexity=36
