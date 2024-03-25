@@ -69,15 +69,16 @@ do include infrastructure concerns.
 
 <details><summary>Integration testing</summary>
 
+[WPF Tutorials](https://github.com/SingletonSean/wpf-tutorials/tree/master/NavigationMVVM) <sub><sup>_(GitHub)_</sup></sub>\
+[WPF UI Workshops](https://github.com/SingletonSean/wpf-ui-workshops/tree/master) <sub><sup>_(GitHub)_</sup></sub>
+
 There are 3 types of integration testing projects:
 - Controls - Custom controls for the user interface application.
 - MVVM - Core component to provide data and services for the user interface application.
 - WPF User Interface - used to test the functionality of the `WPF` packages.\
-  *This is based on the 'Navigation MVVM' tutorial by [Singleton Sean](https://github.com/SingletonSean) and
-  demonstrates how to combine navigation operations via the composite design pattern.*
-  - [WPF Navigation](https://www.youtube.com/watch?v=N26C_Cq-gAY&list=PLA8ZIAm2I03ggP55JbLOrXl6puKw4rEb2) <sub><sup>_(YouTube)_</sup></sub>
-  - [WPF Tutorials](https://github.com/SingletonSean/wpf-tutorials/tree/master/NavigationMVVM) <sub><sup>_(GitHub)_</sup></sub>
-  - [WPF UI Workshops](https://github.com/SingletonSean/wpf-ui-workshops/tree/master) <sub><sup>_(GitHub)_</sup></sub>
+  *This is based on the [Navigation MVVM](https://www.youtube.com/watch?v=N26C_Cq-gAY&list=PLA8ZIAm2I03ggP55JbLOrXl6puKw4rEb2)
+  tutorial by [Singleton Sean](https://github.com/SingletonSean) and demonstrates how to combine navigation operations
+  via the composite design pattern.*
 
 </details>
 
