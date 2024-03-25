@@ -1,4 +1,4 @@
-Learn about my [NuGet packages](NuGet-Packages)
+Learn about the [NuGet packages](NuGet-Packages)
 
 Learn about the [development lifecycle](Development-Lifecycle)
 
