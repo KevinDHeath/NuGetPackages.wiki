@@ -12,7 +12,7 @@ Learn about the [documentation deployment](Documentation)
 
 **Instructions**
 
-Whenever you see the following you can click on it to expand or shrink a section:
-<details><summary>Section title</summary>
+Whenever you see the following glyph you can click on the line to expand or shrink a section:
+<details><summary><i>Section title</i></summary>
 
 </details>
