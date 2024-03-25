@@ -17,6 +17,9 @@ A _unit test_ helps write simpler, readable code and provides a means of verific
 - [How to unit test Internal classes in .NET Core](https://anthonygiretti.com/2018/06/27/how-to-unit-test-internal-classes-in-net-core-applications/)
 
 Code coverage is a measurement of the amount of code that is run by unit tests - either lines, branches, or methods.
+
+</details>
+
 <details><summary>Generating a Code Coverage report</summary>
 
 [Use code coverage for unit testing](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-code-coverage)\
@@ -55,8 +58,6 @@ _(v5.2.0: the default is 30)_
 ```powershell
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html --riskHotspotsAnalysisThresholds:metricThresholdForCyclomaticComplexity=36
 ```
-
-</details>
 
 </details>
 
