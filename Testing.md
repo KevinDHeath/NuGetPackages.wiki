@@ -20,7 +20,10 @@ Dependencies:\
 &nbsp;[FluentAssertions](https://www.nuget.org/packages/FluentAssertions)\
 &nbsp;[Xunit.SkippableFact](https://www.nuget.org/packages/Xunit.SkippableFact)
 
-## Generating a Code Coverage report
+---
+
+**Generating a Code Coverage report**
+
 Code coverage is a measurement of the amount of code that is run by unit tests - either lines, branches, or methods.
 
 - [Use code coverage for unit testing](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-code-coverage)
@@ -80,7 +83,7 @@ do include infrastructure concerns.
 There are 3 types of integration testing projects:
 - Controls - Custom controls for the user interface application.
 - MVVM - Core component to provide data and services for the user interface application.
-- WPF - UI used to test the functionality of the `WPF` packages.
+- WPF User Interface - used to test the functionality of the `WPF` packages.
 
 Dependencies:\
 &nbsp;[Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection)\
@@ -88,7 +91,10 @@ Dependencies:\
 &nbsp;[kdheath.Wpf.Controls](https://www.nuget.org/packages/kdheath.Wpf.Controls)\
 &nbsp;[kdheath.Wpf.Resources](https://www.nuget.org/packages/kdheath.Wpf.Resources)
 
-## WPF User Interface
+---
+
+**WPF User Interface**
+
 This is based on the 'Navigation MVVM' tutorial by _[Singleton Sean](https://github.com/SingletonSean)_ and demonstrates how to combine navigation operations via the composite design pattern.
 - [WPF Navigation](https://www.youtube.com/watch?v=N26C_Cq-gAY&list=PLA8ZIAm2I03ggP55JbLOrXl6puKw4rEb2) <sub><sup>_(YouTube)_</sup></sub>
 - [WPF Tutorials](https://github.com/SingletonSean/wpf-tutorials/tree/master/NavigationMVVM) <sub><sup>_(GitHub)_</sup></sub>
