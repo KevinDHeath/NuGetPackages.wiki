@@ -14,7 +14,7 @@ It can also be manually initiated.
 
 The Run Tests action is manually initiated anytime the coverage reports need to be produced.
 The powershell script can also be run locally to check for any failures before pushing changes to GitHub.\
-See [Testing > Generating a Code Coverage report](Testing) for instructions on installing the ReportGenerator tool locally.
+See the [Testing > Code coverage reports](Testing) section for instructions on using the ReportGenerator tool locally.
 
 ![tests](_img/wf-run-tests.png)
 

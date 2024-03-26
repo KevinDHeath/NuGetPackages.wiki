@@ -5,18 +5,36 @@ These are the tasks that need to be performed before publishing a new release.
 
 ---
 
-<details><summary>Generate help documentation</summary>
+<details><summary>Prepare Help documentation</summary>
 
->:warning: Sandcastle Help File Builder (SHFB) is used to generate the packages help.
-See [Installation Instructions](https://ewsoftware.github.io/SHFB/html/8c0c97d0-c968-4c15-9fe9-e8f3a443c50a.htm) for details
- on how to install it, and [Local SHFB Web Site](https://github.com/KevinDHeath/HomeBase/tree/main/docs/Common/Theme#local-shfb-web-site)
- to configure a local website to preview the help before deployment.
+<details><summary>Prerequisites</summary>
+
+>:warning: Sandcastle Help File Builder (SHFB) is used to generate the packages help,
+see [Installation Instructions](https://ewsoftware.github.io/SHFB/html/8c0c97d0-c968-4c15-9fe9-e8f3a443c50a.htm)
+for details on how to install it.
+
+To fully test the generated help you will need to configure a web site in Internet Information Services (IIS) Manager.
+
+- Run `inetmgr.exe`:
+  - Add an Application Pool: `Documentation`\
+  `.NET CLR=v4.0, Managed Pipeline=Integrated`
+  - Add a Website named: `Documentation`\
+  `Application pool=Documentation, Physical path=C:\Temp\Documentation, Binding Type=http, Port=8080`
+  - Set IIS Authentication:\
+  `Anonymous Authentication=Disabled, Windows Authentication=Enabled`
+- In Windows Explorer:
+  - Grant normal permissions to the `C:\Temp\Documentation` folder for the local user: `IIS APPPOOL\Documentation`.
+
+</details>
+
+Steps;
 
 1. In the `NuGetPackages` repository make sure all the source and unit test projects have been build for the
    `Debug` configuration first, then build both `*.shfbproj` projects in the `docs` folder.
 2. Run the `ArtifactsCopy.ps1` script in the `KevinDHeath.github.io` repository `mods` folder to overlay the customized files.
-3. Check the generated help web sites before preparing for deployment.
-4. Run the `PrepareHelp.ps1` script in the `KevinDHeath.github.io` repository `mods` folder for `nuget` _and\or_ `shfb`
+3. Check the generated help web sites before preparing for deployment.\
+   `http://localhost:8080/nuget` *and\or* `http://localhost:8080/shfb`
+4. Run the `PrepareHelp.ps1` script in the `KevinDHeath.github.io` repository `mods` folder for `nuget` *and\or* `shfb`
    to copy the previewed help ready for deployment.
 
 <details><summary>CSS Customizations</summary>
@@ -80,8 +98,10 @@ See [Installation Instructions](https://ewsoftware.github.io/SHFB/html/8c0c97d0-
 
 ---
 
-<details><summary>Generate code coverage reports</summary>
+<details><summary>Prepare Code coverage reports</summary>
 
+\
+Steps;
 1. Submit the `Run Tests` workflow in the `NuGetPackages` repository and download the `NuGetPackages-UnitTests` artifact.
 2. Copy the `TestResults` folder from the zip file to the `NuGetPackages` repository `tests\Unit` folder.
 3. Run the `PrepareReports.ps1` script in the `KevinDHeath.github.io` repository `mods` folder to copy the files ready
