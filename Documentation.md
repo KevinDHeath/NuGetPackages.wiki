@@ -32,7 +32,7 @@ To fully test the generated help you will need to configure a local web site in 
 Steps:
 1. In the `NuGetPackages` solution make sure all the Source and Tests projects have been build for the
    `Debug` configuration, then build both `*.shfbproj` projects in the `docs` folder.
-2. Run the `ArtifactsCopy.ps1` script in the `KevinDHeath.github.io` repository `mods` folder to overlay the customized files.
+2. Run the `.\mods\ArtifactsCopy.ps1` script in the `KevinDHeath.github.io` repository to overlay the customized files.
 3. Check the generated help web sites [.NET Helper Packages](http://localhost:8080/nuget) *and\or*
    [WPF Packages](http://localhost:8080/shfb) before preparing for deployment.
 4. Run the `.\mods\PrepareHelp.ps1` script in the `KevinDHeath.github.io` repository for `nuget` *and\or* `shfb`
@@ -103,7 +103,7 @@ Steps:
 
 \
 Steps:
-1. Submit the `Run Tests` workflow in the `NuGetPackages` repository and download the `NuGetPackages-UnitTests` artifact.
+1. Submit the 🚥 Run Tests action in the `NuGetPackages` repository and download the `NuGetPackages-UnitTests` artifact.
 2. Copy the `TestResults` folder from the zip file to the `NuGetPackages` repository `tests\Unit` folder.
 3. Run the `.\mods\PrepareReports.ps1` script in the `KevinDHeath.github.io` repository to copy the files ready
    for deployment.

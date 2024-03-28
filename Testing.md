@@ -10,9 +10,9 @@ infrastructure concerns such as interacting with databases, file systems, and ne
 
 [Unit testing best practices](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices)
 
-A _unit test_ helps write simpler, readable code and provides a means of verification for refactoring efforts.
-[Test Driven Development](https://deviq.com/practices/test-driven-development) _(TDD)_ is when you write a
-_unit test_ before the code it's meant to check.
+A *unit test* helps write simpler, readable code and provides a means of verification for refactoring efforts.
+[Test Driven Development](https://deviq.com/practices/test-driven-development) *(TDD)* is when you write a
+*unit test* before the code it's meant to check.
 
 - [About xUnit.net](https://xunit.net/)
 - [Fluent assertions](https://fluentassertions.com/tips/)
@@ -27,15 +27,15 @@ The reports show the coverage metrics and also visualize which lines of the sour
 
 [Use code coverage for unit testing](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-code-coverage)
 
-> _The code coverage feature in Visual Studio is only available with the Enterprise edition._
+> ❌ *The code coverage feature in Visual Studio is only available with the Enterprise edition.*
 
-To install or update the [ReportGenerator](https://reportgenerator.io) package as a global .NET tool
-use the following `powershell` commands:
+To install or update the [ReportGenerator](https://github.com/danielpalme/ReportGenerator/wiki) package as a global .NET tool
+use the following `PowerShell` commands:
 ```powershell
 dotnet tool list --global
 dotnet tool install --global dotnet-reportgenerator-globaltool # default is the latest version
 -or-
-dotnet tool update --global dotnet-reportgenerator-globaltool
+dotnet tool update --global dotnet-reportgenerator-globaltool  # update to the latest version
 
 reportgenerator -help
 ```
@@ -47,19 +47,19 @@ dotnet test --collect:"XPlat Code Coverage" --no-build --logger "html;logfilenam
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html
 ```
 - To generate a coverage report with history:\
-**Important**: *This will generate a new Coverage History file in the Testdata\history folder.*
+⚠️ **Important**: *This will generate a new Coverage History file in the Testdata\history folder.*
 ```powershell
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html -historydir:Testdata\history
 ```
 Optional [reportgenerator settings](https://github.com/danielpalme/ReportGenerator/wiki/Settings) can be used.
 
 - To generate a coverage report with an increased Crap Score threshold:\
-_(v5.2.1: the default is 15)_
+*(v5.2.1: the default is 15)*
 ```powershell
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html --riskHotspotsAnalysisThresholds:metricThresholdForCrapScore=26
 ```
 - To generate a coverage report with an increased Cyclomatic complexity threshold:\
-_(v5.2.0: the default is 30)_
+*(v5.2.0: the default is 30)*
 ```powershell
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html --riskHotspotsAnalysisThresholds:metricThresholdForCyclomaticComplexity=36
 ```
@@ -75,8 +75,8 @@ do include infrastructure concerns.
 
 <details><summary>Integration testing</summary>
 
-[WPF Tutorials](https://github.com/SingletonSean/wpf-tutorials/tree/master/NavigationMVVM) <sub><sup>_(GitHub)_</sup></sub>\
-[WPF UI Workshops](https://github.com/SingletonSean/wpf-ui-workshops/tree/master) <sub><sup>_(GitHub)_</sup></sub>
+[WPF Tutorials](https://github.com/SingletonSean/wpf-tutorials/tree/master/NavigationMVVM) <sub><sup>*(GitHub)*</sup></sub>\
+[WPF UI Workshops](https://github.com/SingletonSean/wpf-ui-workshops/tree/master) <sub><sup>*(GitHub)*</sup></sub>
 
 There are 3 types of integration testing projects:
 - Controls - Custom controls for the user interface application.
