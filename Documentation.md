@@ -29,7 +29,6 @@ To fully test the generated help you will need to configure a local web site in 
 
 </details>
 
-\
 Steps:
 1. In the `NuGetPackages` solution make sure all the Source and Tests projects have been build for the
    `Debug` configuration, then build both `*.shfbproj` projects in the `docs` folder.
