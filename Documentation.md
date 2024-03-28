@@ -1,7 +1,7 @@
 The [KevinDHeath.github.io](https://github.com/KevinDHeath/KevinDHeath.github.io) repository is used to deploy
 the documentation to GitHub Pages.
 
-These are the tasks that need to be performed before publishing a new release.
+These tasks that need to be performed before publishing a new release.
 
 ---
 
@@ -9,11 +9,12 @@ These are the tasks that need to be performed before publishing a new release.
 
 <details><summary>Prerequisites</summary>
 
->:warning: Sandcastle Help File Builder (SHFB) is used to generate the packages help,
-see [Installation Instructions](https://ewsoftware.github.io/SHFB/html/8c0c97d0-c968-4c15-9fe9-e8f3a443c50a.htm)
-for details on how to install it.
+> ⚠️ Sandcastle Help File Builder (SHFB) is used to generate the packages help,
+see [Installation Instructions](https://github.com/EWSoftware/SHFB/releases)
+for details on how to install it. The [Resolve Third-Party Reference Links](https://github.com/KevinDHeath/NuGetPackages/tree/main/src/Tools/ResolveThirdPartyReferenceLinks#resolve-third-party-reference-links)
+custom component must also be built and deployed one time.
 
-To fully test the generated help you will need to configure a web site in Internet Information Services (IIS) Manager.
+To fully test the generated help you will need to configure a local web site in Internet Information Services (IIS) Manager.
 
 - Run `inetmgr.exe`:
   - Add an Application Pool: `Documentation`\
@@ -24,17 +25,18 @@ To fully test the generated help you will need to configure a web site in Intern
   `Anonymous Authentication=Disabled, Windows Authentication=Enabled`
 - In Windows Explorer:
   - Grant normal permissions to the `C:\Temp\Documentation` folder for the local user: `IIS APPPOOL\Documentation`.
+---
 
 </details>
 
-Steps;
-
-1. In the `NuGetPackages` repository make sure all the source and unit test projects have been build for the
-   `Debug` configuration first, then build both `*.shfbproj` projects in the `docs` folder.
+\
+Steps:
+1. In the `NuGetPackages` solution make sure all the Source and Tests projects have been build for the
+   `Debug` configuration, then build both `*.shfbproj` projects in the `docs` folder.
 2. Run the `ArtifactsCopy.ps1` script in the `KevinDHeath.github.io` repository `mods` folder to overlay the customized files.
-3. Check the generated help web sites before preparing for deployment.\
-   `http://localhost:8080/nuget` *and\or* `http://localhost:8080/shfb`
-4. Run the `PrepareHelp.ps1` script in the `KevinDHeath.github.io` repository `mods` folder for `nuget` *and\or* `shfb`
+3. Check the generated help web sites [.NET Helper Packages](http://localhost:8080/nuget) *and\or*
+   [WPF Packages](http://localhost:8080/shfb) before preparing for deployment.
+4. Run the `.\mods\PrepareHelp.ps1` script in the `KevinDHeath.github.io` repository for `nuget` *and\or* `shfb`
    to copy the previewed help ready for deployment.
 
 <details><summary>CSS Customizations</summary>
@@ -54,7 +56,7 @@ Steps;
 
 <details><summary>HTML Customizations</summary>
 
-**html\shfb folder** _(WPF packages)_
+**html\shfb folder** *(WPF packages)*
 1. Start page: **9488fab8-02de-4046-a582-c44f4c2a945f.htm**
 ~~~html
 <h1>Introduction</h1>
@@ -78,7 +80,7 @@ Steps;
    <td class="thin is-info"> (for sub-headings)
 ~~~
 
-**html\nuget folder** _(Helper packages)_
+**html\nuget folder** *(Helper packages)*
 1. Start page: **R_Project_NuGetPackages.htm**
 ~~~html
 <h1>Introduction</h1>
@@ -101,25 +103,23 @@ Steps;
 <details><summary>Prepare Code coverage reports</summary>
 
 \
-Steps;
+Steps:
 1. Submit the `Run Tests` workflow in the `NuGetPackages` repository and download the `NuGetPackages-UnitTests` artifact.
 2. Copy the `TestResults` folder from the zip file to the `NuGetPackages` repository `tests\Unit` folder.
-3. Run the `PrepareReports.ps1` script in the `KevinDHeath.github.io` repository `mods` folder to copy the files ready
+3. Run the `.\mods\PrepareReports.ps1` script in the `KevinDHeath.github.io` repository to copy the files ready
    for deployment.
-4. Modify the `index.html` files to remove the unwanted elements _(see HTML Customizations)_.
-5. Update the `README.md` files in the `NuGetPackages` repository `tests>Unit` sub-folders with the contents from\
-   `TestResults\[core|helper]\reports\MarkdownSummaryGithub\SummaryGithub.md`
+4. Modify the `index.html` files to remove the unwanted elements *(see HTML Customizations)*.
 
-  <details><summary>HTML Customizations</summary>
+<details><summary>HTML Customizations</summary>
 
 **html folder**
 1. Index page: **index.html**
 
 - Remove the Sponsor and Star buttons
 ```html
-<h1>Summary</h1>
+<h1>Summary - XXX.Tests</h1>
 ```
-- Remove the Method coverage _(only available for sponsors)_
+- Remove the Method coverage *(only available for sponsors)*
 ```html
 <div class="card">
 <div class="card-header">Method coverage</div>
@@ -131,13 +131,13 @@ Steps;
 </div>
 </div>
 ```
-- _Optional:_ Comment out the invalid CDATA block inside the Style section
+- Comment out the invalid CDATA block inside the Style section
 ```html
-        /*<![CDATA[*/
-        /*]]>*/
+      /*<![CDATA[*/
+      /*]]>*/
 ```
 
-  </details>
+</details>
 
 </details>
 
