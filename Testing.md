@@ -8,15 +8,17 @@ infrastructure concerns such as interacting with databases, file systems, and ne
 
 <details><summary>Unit testing</summary>
 
-[Unit testing best practices](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices)
+[Unit testing best practices](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices)\
+[How to unit test Internal classes](https://anthonygiretti.com/2018/06/27/how-to-unit-test-internal-classes-in-net-core-applications/)
 
 A *unit test* helps write simpler, readable code and provides a means of verification for refactoring efforts.
 [Test Driven Development](https://deviq.com/practices/test-driven-development) *(TDD)* is when you write a
-*unit test* before the code it's meant to check.
+unit test before the code it's meant to check. A unit test typically features three different phases:
+Arrange, Act, and Assert *(sometimes referred to as AAA)*. For a unit test to be successful, the resulting behavior
+in all three phases must be in line with expectations.
 
-- [About xUnit.net](https://xunit.net/)
+- [xUnit.net](https://xunit.net/)
 - [Fluent assertions](https://fluentassertions.com/tips/)
-- [How to unit test Internal classes in .NET Core](https://anthonygiretti.com/2018/06/27/how-to-unit-test-internal-classes-in-net-core-applications/)
 
 Code coverage is a measurement of the amount of code that is run by unit tests - either lines, branches, or methods.
 The reports show the coverage metrics and also visualize which lines of the source code have been covered.
@@ -33,9 +35,9 @@ To install or update the [ReportGenerator](https://github.com/danielpalme/Report
 use the following `PowerShell` commands:
 ```powershell
 dotnet tool list --global
-dotnet tool install --global dotnet-reportgenerator-globaltool # default is the latest version
+dotnet tool install --global dotnet-reportgenerator-globaltool # default is the latest stable version
 -or-
-dotnet tool update --global dotnet-reportgenerator-globaltool  # update to the latest version
+dotnet tool update --global dotnet-reportgenerator-globaltool  # update to the latest stable version
 
 reportgenerator -help
 ```
@@ -47,7 +49,7 @@ dotnet test --collect:"XPlat Code Coverage" --no-build --logger "html;logfilenam
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html
 ```
 - To generate a coverage report with history:\
-⚠️ **Important**: *This will generate a new Coverage History file in the Testdata\history folder.*
+⚠️ *This will generate a new Coverage History file in the* `Testdata\history` *folder.*
 ```powershell
 reportgenerator -reports:TestResults\*\coverage.cobertura.xml -targetdir:TestResults\reports\html -historydir:Testdata\history
 ```

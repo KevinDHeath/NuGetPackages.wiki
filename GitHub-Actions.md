@@ -1,7 +1,9 @@
 
 <details><summary>.NET Build</summary>
 
-This internal reusable workflow is called by the ♾️ Pull Request Merge and 📦 Publish Packages actions.
+This internal reusable workflow is called by the
+♾️ [Pull Request Merge](https://github.com/KevinDHeath/NuGetPackages/actions/workflows/merge.yml) and
+📦 [Publish Packages](https://github.com/KevinDHeath/NuGetPackages/actions/workflows/publish.yml) actions.
 It can also be manually initiated.
 
 ![dotnet](_img/wf-build.png)
