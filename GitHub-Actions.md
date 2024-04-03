@@ -1,10 +1,7 @@
 
 <details><summary>.NET Build</summary>
 
-This internal reusable workflow is called by the
-♾️ [Pull Request Merge](https://github.com/KevinDHeath/NuGetPackages/actions/workflows/merge.yml) and
-📦 [Publish Packages](https://github.com/KevinDHeath/NuGetPackages/actions/workflows/publish.yml) actions.
-It can also be manually initiated.
+This internal reusable workflow is called by other actions. It can also be manually initiated.
 
 ![dotnet](_img/wf-build.png)
 
@@ -21,6 +18,19 @@ See the [Testing > Code coverage reports](Testing) section for instructions on u
 ![tests](_img/wf-run-tests.png)
 
 </details>
+
+---
+
+<details><summary>Event triggers</summary>
+
+The ♾️ [Pull Request Merge](https://github.com/KevinDHeath/NuGetPackages/actions/workflows/merge.yml) and
+📦 [Publish Packages](https://github.com/KevinDHeath/NuGetPackages/actions/workflows/publish.yml) actions
+are initiated by repository events.
+
+![dotnet](_img/wf-triggers.png)
+
+</details>
+
 
 ---
 
