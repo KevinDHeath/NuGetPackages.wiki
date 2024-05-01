@@ -48,7 +48,7 @@ git pull --ff-only # pull the changes from origin
    a. Follow the steps in `Pull requests`\
    b. Create a new tag on the `main` branch for the last commit and push all tags to `origin`\
    c. Create a draft release using the new tag and generate the release notes.
-9. Create and publish the release. A workflow is automatically triggered on publish to upload any new package versions to NuGet.
+9. When the release is published a workflow is automatically triggered to upload any new package versions to NuGet.
 
 ~~~powershell
 # Create a tag
