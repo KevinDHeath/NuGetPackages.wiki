@@ -1,19 +1,26 @@
 The [KevinDHeath.github.io](https://github.com/KevinDHeath/KevinDHeath.github.io) repository is used to deploy
 the documentation to GitHub Pages.
 
-These tasks that need to be performed before publishing a new release.
+These tasks need to be performed before publishing a new release:
 
 ---
 
-<details><summary>Prepare Help documentation</summary>
-
-<details><summary>Prerequisites</summary>
+<details><summary>Preparing Help documentation</summary>
 
 > ⚠️ Sandcastle Help File Builder (SHFB) is used to generate the packages help,
 see [Installation Instructions](https://github.com/EWSoftware/SHFB/releases)
-for details on how to install it. The [Resolve Third-Party Reference Links](https://github.com/KevinDHeath/NuGetPackages/tree/main/src/Tools/ResolveThirdPartyReferenceLinks#resolve-third-party-reference-links)
+for details on how to install it.\
+The [Resolve Third-Party Reference Links](https://github.com/KevinDHeath/NuGetPackages/tree/main/src/Tools/ResolveThirdPartyReferenceLinks#resolve-third-party-reference-links)
 custom component must also be built and deployed one time.
 
+1. In the `NuGetPackages` repository make sure all necessary `docs/*.shfbproj` projects have been built.
+2. In the `KevinDHeath.github.io` repository:
+   1. Run the `./tools/shfbImport.ps1` script for `nuget` *and\or* `shfb`to import the regenerated output.
+   2. Run the `./tool/shfbOverlay.ps1` script to overlay the customized files for all SHFB projects.
+   3. The [Testing](https://github.com/KevinDHeath/KevinDHeath.github.io/tree/main/tools#testing)
+   section has information on testing the modifications before deploying.
+
+<!---
 To fully test the generated help you will need to configure a local web site in Internet Information Services (IIS) Manager.
 
 - Run `inetmgr.exe`:
@@ -25,73 +32,45 @@ To fully test the generated help you will need to configure a local web site in 
   `Anonymous Authentication=Disabled, Windows Authentication=Enabled`
 - In Windows Explorer:
   - Grant normal permissions to the `C:\Temp\Documentation` folder for the local user: `IIS APPPOOL\Documentation`.
----
-
-</details>
-
-Steps:
-1. In the `NuGetPackages` solution make sure all the Source and Tests projects have been build for the
-   `Debug` configuration, then build both `*.shfbproj` projects in the `docs` folder.
-2. Run the `.\mods\ArtifactsCopy.ps1` script in the `KevinDHeath.github.io` repository to overlay the customized files.
-3. Check the generated help web sites [.NET Helper Packages](http://localhost:8080/nuget) *and\or*
-   [WPF Packages](http://localhost:8080/shfb) before preparing for deployment.
-4. Run the `.\mods\PrepareHelp.ps1` script in the `KevinDHeath.github.io` repository for `nuget` *and\or* `shfb`
-   to copy the previewed help ready for deployment.
+--->
 
 <details><summary>CSS Customizations</summary>
 
-**css folder**
-
-1. Style sheet: **presentationStyle.css**
-~~~css
-/* My modifications */
-.codeHeader { background-color: #87CEFA; } /* LightSkyBlue */
-.menu-label { background-color: #FF8C00; padding: 5pt; } /* DarkOrange */
-.quickLink { line-height: .75; }
-.table td.thin { padding-top: 0em; padding-bottom: 0em; }
-~~~
+`tools/css`
+1. **bulma.css** `@import "../../css/bulma/v100/bulma.min.css";` *Imports the minimized version*
+2. **font-awesome.min.css** `@import "../../css/font-awesome/v611/css/font-awesome.min.css";`
+3. **presentationStyle.css** `@import "../../css/shfb.css";` *Imports the SHFB presentationStyle.css and defines the modifications*
 
 </details>
 
 <details><summary>HTML Customizations</summary>
 
-**html\shfb folder** *(WPF packages)*
-1. Start page: **9488fab8-02de-4046-a582-c44f4c2a945f.htm**
+`tools/nuget/html`
+1. **R_Project_NuGetPackages.htm**
+   1. Add the following paragraphs *before* and *after* the `Namespaces` table:
 ~~~html
-<h1>Introduction</h1>
-~~~
-- Modify package names in table to be nowrap and small
-~~~html
-   <td nowrap>
-      <p><a href="N_Common_Wpf_Commands.htm" target="_self" rel="noopener noreferrer">Commands</a>
-        <br /><small>Package: <strong>Wpf.Resources</strong></small></p>
-   </td>
-~~~
-- Modify link to other site
-~~~html
-            <p><strong>Note:</strong> The Helper packages documentation for .NET applications can be found at
-              <a href="../../nuget/index.html" target="_self" rel="noopener noreferrer">Helper
-                Packages</a>.
-~~~
-2. Themes page: **e6e60a0c-f708-479e-bc65-bcdc99253c7b.htm**
-~~~html
-   <td class="thin>
-   <td class="thin is-info"> (for sub-headings)
+          <p>This site contains technical information about the .NET Helper packages available on
+            <a href="https://www.nuget.org/packages?q=owner:KevinDHeath id:helper id:common&sortby=created-desc" target="_blank">NuGet</a>.</p>
+
+            <p><strong>Note:</strong> The documentation for the other packages can be found at
+              <a href="../../shfb/index.html">WPF Packages.</a></p>
 ~~~
 
-**html\nuget folder** *(Helper packages)*
-1. Start page: **R_Project_NuGetPackages.htm**
-~~~html
-<h1>Introduction</h1>
-          <p>This site contains technical information about the
-            <a href="https://kevindheath.github.io/" target="_blank">kdheath</a> Helper packages available on
-            <a href="https://www.nuget.org/packages?q=owner:KevinDHeath&sortby=created-desc" target="_blank">NuGet</a>.</p>
-~~~
-- Add link to other site:
-~~~html
-            <p><strong>Note:</strong> The Wpf packages documentation for .NET Windows Presentation Foundation applications
-              can be found at <a href="../../shfb/index.html">WPF Packages.</a></p>
-~~~
+`tools/shfb/html`
+1. **9488fab8-02de-4046-a582-c44f4c2a945f.htm** *(Introduction.aml)*
+   1. Remove: `<meta name="Description" content="info." />`
+   2. Replace: `<h1>Components</h1>` *with* `<h1>Introduction</h1>`
+   3. Add the following paragraphs *before* and *after* the `Components` table:
+```html
+            <p>This site contains technical information about the Windows Presentation Foundation (WPF) packages available on
+              <a href="https://www.nuget.org/packages?q=owner:KevinDHeath id:wpf&sortby=created-desc" target="_blank">NuGet</a>.</p>
+
+            <p><strong>Note:</strong> The documentation for the other packages can be found at
+              <a href="../../nuget/index.html">.NET Helper Packages.</a></p>
+```
+2. **e6e60a0c-f708-479e-bc65-bcdc99253c7b.htm** *(Themes/_Overview.aml)*
+   1. For table sub-headings rows *[Common.Wpf.Resources]* and *[Common.Wpf.Controls]* add `<td class="thin is-info">`
+   2. For all other rows add `<td class="thin>`
 
 </details>
 
@@ -99,26 +78,19 @@ Steps:
 
 ---
 
-<details><summary>Prepare Code coverage reports</summary>
+<details><summary>Preparing Code coverage reports</summary>
 
-\
-Steps:
 1. Submit the 🚥 Run Tests action in the `NuGetPackages` repository and download the `NuGetPackages-UnitTests` artifact.
-2. Copy the `TestResults` folder from the zip file to the `NuGetPackages` repository `tests\Unit` folder.
-3. Run the `.\mods\PrepareReports.ps1` script in the `KevinDHeath.github.io` repository to copy the files ready
-   for deployment.
+2. Copy the `TestResults` folder from the zip file to the `NuGetPackages` repository `tests/Unit` folder.
+3. Run the `./tools/ccrgImport.ps1.ps1` script in the `KevinDHeath.github.io` repository to import the regenerated results.
 4. Modify the `index.html` files to remove the unwanted elements *(see HTML Customizations)*.
 
 <details><summary>HTML Customizations</summary>
 
-**html folder**
-1. Index page: **index.html**
+`codecoverage/[project]/html/index.html`
 
-- Remove the Sponsor and Star buttons
-```html
-<h1>Summary - XXX.Tests</h1>
-```
-- Remove the Method coverage *(only available for sponsors)*
+1. Remove the Sponsor and Star buttons `<h1>Summary - XXX.Tests</h1>`
+2. Remove the Method coverage *(only available for sponsors)*
 ```html
 <div class="card">
 <div class="card-header">Method coverage</div>
@@ -130,10 +102,10 @@ Steps:
 </div>
 </div>
 ```
-- Comment out the invalid CDATA block inside the Style section
+3. Comment out the invalid CDATA block inside the Style section
 ```html
-      /*<![CDATA[*/
-      /*]]>*/
+        /*<![CDATA[*/
+        /*]]>*/
 ```
 
 </details>
