@@ -60,7 +60,8 @@ To fully test the generated help you will need to configure a local web site in 
 1. **9488fab8-02de-4046-a582-c44f4c2a945f.htm** *(Introduction.aml)*
    1. Remove: `<meta name="Description" content="info." />`
    2. Replace: `<h1>Components</h1>` *with* `<h1>Introduction</h1>`
-   3. Add the following paragraphs *before* and *after* the `Components` table:
+   3. Add `<td nowrap>` to 1st row left column of the `Components` table.
+   4. Add the following paragraphs *before* and *after* the `Components` table:
 ```html
             <p>This site contains technical information about the Windows Presentation Foundation (WPF) packages available on
               <a href="https://www.nuget.org/packages?q=owner:KevinDHeath id:wpf&sortby=created-desc" target="_blank">NuGet</a>.</p>
@@ -69,8 +70,8 @@ To fully test the generated help you will need to configure a local web site in 
               <a href="../../nuget/index.html">.NET Helper Packages.</a></p>
 ```
 2. **e6e60a0c-f708-479e-bc65-bcdc99253c7b.htm** *(Themes/_Overview.aml)*
-   1. For table sub-headings rows *[Common.Wpf.Resources]* and *[Common.Wpf.Controls]* add `<td class="thin is-info">`
-   2. For all other rows add `<td class="thin>`
+   1. In `Dictionary Dependencies` table sub-headings *[Common.Wpf.Resources]* and *[Common.Wpf.Controls]* add `<td class="thin is-info">`
+   2. For all others in `Dictionary Dependencies` add `<td class="thin">`
 
 </details>
 
@@ -87,7 +88,7 @@ To fully test the generated help you will need to configure a local web site in 
 
 <details><summary>HTML Customizations</summary>
 
-`codecoverage/[project]/html/index.html`
+`code/[project]/html/index.html`
 
 1. Remove the Sponsor and Star buttons `<h1>Summary - XXX.Tests</h1>`
 2. Remove the Method coverage *(only available for sponsors)*
